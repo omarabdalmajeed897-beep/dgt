@@ -1,25 +1,33 @@
-name: Generate Keystore
+name: Build Signed Release APK
 
 on:
+  push:
+    branches: [ "main", "master" ]
   workflow_dispatch:
 
 jobs:
-  generate-key:
+  build:
     runs-on: ubuntu-latest
+
     steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
     - name: Set up JDK 17
       uses: actions/setup-java@v4
       with:
         java-version: '17'
         distribution: 'temurin'
 
-    - name: Generate Keystore
-      run: |
-        keytool -genkey -v -keystore noor-release.jks -keyalg RSA -keysize 2048 -validity 10000 -alias noor_key -storepass omaromar123321 -keypass omaromar123321 -dname "CN=Omar, OU=Dev, O=NoorAlIslam, L=Cairo, S=Cairo, C=EG"
+    - name: Grant execute permission for gradlew
+      run: chmod +x gradlew
 
-    - name: Upload Keystore
+    - name: Build Signed Release APK
+      run: ./gradlew assembleRelease
+
+    - name: Upload Release APK
       uses: actions/upload-artifact@v4
       with:
-        name: noor-keystore
-        path: noor-release.jks
+        name: NoorAlIslam-Release-APK
+        path: app/build/outputs/apk/release/*.apk
    
