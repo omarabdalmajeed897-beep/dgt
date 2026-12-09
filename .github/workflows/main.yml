@@ -15,7 +15,7 @@ jobs:
 
     - name: Generate Keystore
       run: |
-        keytool -genkey -v -keystore noor-release.jks -keyalg RSA -keysize 2048 -validity 10000 -alias noor_key -storepass 123456 -keypass 123456 -dname "CN=Omar, OU=Dev, O=NoorAlIslam, L=Cairo, S=Cairo, C=EG"
+        keytool -genkey -v -keystore noor-release.jks -keyalg RSA -keysize 2048 -validity 10000 -alias noor_key -storepass omaromar123321 -keypass omaromar123321 -dname "CN=Omar, OU=Dev, O=NoorAlIslam, L=Cairo, S=Cairo, C=EG"
 
     - name: Upload Keystore
       uses: actions/upload-artifact@v4
