@@ -22,14 +22,4 @@ jobs:
       with:
         name: noor-keystore
         path: noor-release.jks
-    - name: Grant execute permission for gradlew
-      run: chmod +x gradlew
-
-    - name: Build Debug APK
-      run: ./gradlew assembleDebug
-
-    - name: Upload APK
-      uses: actions/upload-artifact@v4
-      with:
-        name: NoorAlIslam-APK
-        path: app/build/outputs/apk/debug/*.apk
+   
