@@ -21,7 +21,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.BarChart
-import androidx.compose.material.icons.filled.BellActive
+import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.CompassCalibration
 import androidx.compose.material.icons.filled.EmojiEvents
@@ -140,11 +140,11 @@ fun HomeScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
-                            imageVector = Icons.Filled.BellActive,
-                            contentDescription = null,
-                            tint = if (isDark) NoorColors.GoldSoft else NoorColors.GoldText,
-                            modifier = Modifier.size(22.dp)
-                        )
+                             imageVector = Icons.Filled.NotificationsActive,
+                             contentDescription = null,
+                             tint = if (isDark) NoorColors.GoldSoft else NoorColors.GoldText,
+                             modifier = Modifier.size(22.dp)
+)
                         Spacer(modifier = Modifier.width(10.dp))
                         Text(
                             text = "تذكير نصف الساعة: متبقي $remainingMin دقيقة على أذان ${nextPrayer.labelAr} — تهيّأ للصلاة في وقتها.",
