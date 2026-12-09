@@ -1,24 +1,27 @@
-name: Build Android APK
+name: Generate Keystore
 
 on:
-  push:
-    branches: [ "main", "master" ]
   workflow_dispatch:
 
 jobs:
-  build:
+  generate-key:
     runs-on: ubuntu-latest
-
     steps:
-    - name: Checkout code
-      uses: actions/checkout@v4
-
     - name: Set up JDK 17
       uses: actions/setup-java@v4
       with:
         java-version: '17'
         distribution: 'temurin'
 
+    - name: Generate Keystore
+      run: |
+        keytool -genkey -v -keystore noor-release.jks -keyalg RSA -keysize 2048 -validity 10000 -alias noor_key -storepass 123456 -keypass 123456 -dname "CN=Omar, OU=Dev, O=NoorAlIslam, L=Cairo, S=Cairo, C=EG"
+
+    - name: Upload Keystore
+      uses: actions/upload-artifact@v4
+      with:
+        name: noor-keystore
+        path: noor-release.jks
     - name: Grant execute permission for gradlew
       run: chmod +x gradlew
 
