@@ -137,7 +137,7 @@ class PrayerWidgetProvider : AppWidgetProvider() {
 
             val mutePi = PendingIntent.getBroadcast(
                 context, 950,
-                Intent(context, PrayerAlarmReceiver::class.java).apply { action = PrayerAlarmReceiver.ACTION_MUTE_ADHAN },
+                Intent(context, PrayerWidgetProvider::class.java).apply { action = ACTION_MUTE_ADHAN },
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
             views.setOnClickPendingIntent(R.id.widget_btn_mute, mutePi)
